@@ -377,7 +377,7 @@ Ug ikaw ra nalang kulang, ang imong tubag nalang, Sai if naa pa ko chance o wala
             if (!bgAudio) return;
             isAudioPlaying = true;
             updateMusicButtonUI(true);
-            bgAudio.volume = 0.65;
+            bgAudio.volume = 0.50;
             const playPromise = bgAudio.play();
             if (playPromise && typeof playPromise.then === 'function') {
                 playPromise.catch(() => {
