@@ -438,12 +438,21 @@ Ug ikaw ra nalang kulang, ang imong tubag nalang, Sai if naa pa ko chance o wala
         }
 
         function toggleAudio() {
-            if (isAudioPlaying) {
-                stopMelody();
-            } else {
-                startMelody();
-            }
-        }
+     // -------------------------------------------------------------
+        // AUDIO ENGINE (YOUTUBE IFRAME API + WEB AUDIO SYNTH FALLBACK)
+        // -------------------------------------------------------------
+        // Target YouTube Video ID: https://youtu.be/aCjvCE7XDHg?si=sf4JWeIP7NrdzSYB
+        // ("Your Love - Juris | Piano Cover by Gerard Chua")
+        const YOUTUBE_VIDEO_ID = "aCjvCE7XDHg";
+        let ytPlayer = null;
+        let ytReady = false;
+        let ytPlaying = false;
+
+        let audioCtx = null;
+        let isAudioPlaying = false;
+        let melodyInterval = null;
+        let usingSynthFallback = false;
+        const bgAudio = document.getElementById('bgAudio');
 
         // -------------------------------------------------------------
         // ENVELOPE & TYPEWRITER ANIMATION LOGIC
